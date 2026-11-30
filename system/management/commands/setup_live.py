@@ -23,6 +23,7 @@ from django.db import transaction
 
 from common import levels
 from notifications.sender import sending_domain, site_address
+from plans import seed as plans_seed
 from plans.management.commands.seed_phase1 import seed_all
 from plans.models import SiteSettings
 from system import audit
@@ -46,6 +47,7 @@ SITE_SETTINGS = {  # SiteSettings field -> value. Filled only while the field is
     "whatsapp_number": "447441919990",  # the spa WhatsApp (07441 919990)
     "whatsapp_message": "Hi, I'd love to find out more about Spa 99.",
     "whatsapp_rate_message": "Hi, I'd like to discuss better prices for Spa 99.",
+    **plans_seed.BUSINESS_DETAILS,  # phone, Instagram and map position for Google (docs/features/seo.md S3); the Google listing link is filled in System
 }
 
 

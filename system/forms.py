@@ -273,6 +273,7 @@ class SettingsForm(VersionedForm):
     class Meta:
         model = SiteSettings
         fields = ["opening_date", "date_format", "opening_text", "register_interest_open", "memberships_public", "journey_email_gate", "booking_open",  # subscribe_open hidden until card payments (Moishe 2026-10-29)
-                  "join_wording", "show_leil_shishi", "vat_rate", "whatsapp_number", "whatsapp_message", "whatsapp_rate_message", "outreach_list_name", "lock_idle_minutes", "max_sign_in_hours", "code_theme_default"]
+                  "join_wording", "show_leil_shishi", "vat_rate", "whatsapp_number", "whatsapp_message", "whatsapp_rate_message", "outreach_list_name", "lock_idle_minutes", "max_sign_in_hours", "code_theme_default",
+                  "phone_number", "instagram_url", "google_maps_url", "latitude", "longitude"]
         widgets = {"opening_date": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d")}
         field_classes = {"whatsapp_number": WhatsappNumberField}

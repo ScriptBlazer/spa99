@@ -747,6 +747,15 @@ def _tour_photo(slug, image):
     return images.src(name, 1600) if images.has_image(name) else ""
 
 
+def _tour_photo_size(slug, image):
+    """(width, height) of the room photo from the image manifest, so the page can reserve its space; (0, 0) for an upload (its size is not stored)."""
+    if image:
+        return 0, 0
+    name = TOUR_PHOTO_NAMES.get(slug, slug)
+    info = images.manifest().get(name if images.has_image(name) else slug)
+    return (info["width"], info["height"]) if info else (0, 0)
+
+
 def tour_rooms(copy=None):
     """The visible toured rooms in order, as plain dicts (also the JSON the 3D script reads).
     A room whose Facility is hidden in Control leaves the tour; the lounge (no Facility) is always in."""
@@ -763,6 +772,8 @@ def tour_rooms(copy=None):
             "name": row.heading or (facility.name if facility else fallback_name),
             "line": row.body or (facility.short_line if facility else ""),
             "photo": _tour_photo(slug, row.image),
+            "photo_width": _tour_photo_size(slug, row.image)[0],
+            "photo_height": _tour_photo_size(slug, row.image)[1],
             "alt": row.image_alt or alt,
             "focus": focus,
             "spa_url": row.cta_url or spa_room_url(slug),

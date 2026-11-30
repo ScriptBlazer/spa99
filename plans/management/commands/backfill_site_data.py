@@ -68,6 +68,10 @@ written by hand:
 - (WhatsApp, 2026-11-03) the journey "Not you? Use another email" button (`journey` page, `not_you` row) becomes "Not you? Start again" (it now
   clears name, email and mobile): only while it still has exactly the old wording.
 
+- (SEO, 2026-11-30) page titles and meta descriptions for home, spa, tour, memberships, book and visit (docs/features/seo.md S1), only
+  while the row still has exactly the old seeded text; the business details for Google (phone, Instagram, map position) are filled
+  into Site settings only while empty (the Google listing link is left for System).
+
 Not a migration, on purpose. `--dry-run` shows what would change and saves nothing. Safe to run twice."""
 import re
 from collections import Counter
@@ -80,7 +84,7 @@ from content.models import Page, Section
 from journey import seed as journey_seed
 from journey.models import Option, Question, SuggestionRule
 from plans import seed as plans_seed
-from plans.models import Facility, OpeningRule, Plan
+from plans.models import Facility, OpeningRule, Plan, SiteSettings
 
 OLD_OPENING = "January 2027"
 # Seeded picture descriptions that no longer match the realistic photos (2026-10-23): replaced only while exactly this.
@@ -187,6 +191,7 @@ def backfill():
     changed.update(_not_you_start_again_2026_11_03())
     changed.update(_dashboard_all_time_2026_11_05())
     changed.update(_signin_caption_2026_11_27())
+    changed.update(_seo_2026_11_30())
     return changed
 
 
@@ -1031,4 +1036,43 @@ def _signin_caption_2026_11_27():
         section.body = ""
         section.save()  # save, not update: keeps a history row like the other wording steps
         changed["content.Section (sign-in caption removed)"] += 1
+    return changed
+
+
+# (page key, field, old seeded text, new text) for the Page row. Exact old text only: a row edited in Control is left alone.
+SEO_PAGE_TEXT = [
+    ("home", "title", "Home", content_seed.HOME_TITLE),
+    ("home", "meta_description", "Spa 99. A private spa for men in North London. Beyond Luxury. Opening {opening}.",
+     content_seed.PAGES["home"][1]),
+    ("spa", "title", "The spa", content_seed.PAGES["spa"][0]),
+    ("spa", "meta_description", "Sauna, cold plunge, relaxing zone, massage room and gym at BML House, 99c Vale Road.",
+     content_seed.PAGES["spa"][1]),
+    ("tour", "meta_description",
+     "Look around the lounge, the saunas, the relaxing zone and the gym at Spa 99, BML House, 99c Vale Road, London N4.",
+     content_seed.PAGES["tour"][1]),
+    ("memberships", "title", "Memberships", content_seed.PAGES["memberships"][0]),
+    ("memberships", "meta_description", "Spa 99 memberships and single visits, with prices ex VAT and inc VAT.",
+     content_seed.PAGES["memberships"][1]),
+    ("book", "meta_description", "Booking at Spa 99 opens soon.", content_seed.PAGES["book"][1]),
+    ("visit", "title", "Visit us", content_seed.PAGES["visit"][0]),
+    ("visit", "meta_description", "Spa 99, BML House, 99c Vale Road, London N4 1PR.", content_seed.PAGES["visit"][1]),
+]
+
+
+def _seo_2026_11_30():
+    """Moishe 2026-11-30 (docs/features/seo.md S1 and S3): new titles and descriptions, and the business details for Google."""
+    changed = Counter()
+    for page_key, field, old, new in SEO_PAGE_TEXT:
+        page = Page.objects.filter(key=page_key, **{field: old}).first()
+        if page is not None:
+            setattr(page, field, new)
+            page.save()  # save, not update: keeps a history row
+            changed["content.Page (SEO title or description)"] += 1
+    site = SiteSettings.load()
+    empty = [name for name in plans_seed.BUSINESS_DETAILS if getattr(site, name) in ("", None)]
+    for name in empty:
+        setattr(site, name, plans_seed.BUSINESS_DETAILS[name])
+    if empty:
+        site.save(update_fields=[*empty, "updated_at"])
+        changed["plans.SiteSettings (business details for Google)"] += 1
     return changed

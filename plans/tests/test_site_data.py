@@ -7,7 +7,7 @@ from django.core.management import call_command
 from django.test import TestCase
 
 from content import services as content
-from content.models import Section
+from content.models import Page, Section
 from notifications.models import NotificationTemplate
 from notifications.services import send_templated, subject_for
 from pages import services as pages
@@ -42,7 +42,8 @@ class SiteSettingsTests(TestCase):
         self.assertEqual(content.page_content("home")["hero"].body, "A private spa for men in North London. Opening January 2027.")
         SiteSettings.objects.update(opening_date=date(2027, 3, 1))
         self.assertIn("Opening March 2027.", content.page_content("home")["hero"].body)
-        self.assertIn("Opening March 2027.", content.page_meta("home")["meta_description"])
+        Page.objects.filter(key="book").update(meta_description="Opening {opening}.")  # descriptions no longer use it (SEO), but the placeholder still works
+        self.assertEqual(content.page_meta("book")["meta_description"], "Opening March 2027.")
         self.assertEqual(content.page_content("journey")["result_cta"].cta_label, "Register for {plan}")  # other braces untouched
 
 

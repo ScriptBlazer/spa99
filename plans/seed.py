@@ -137,3 +137,13 @@ def run(ensure):
             "name": name, "short_line": line, "description": description, "image_alt": alt, "order": order,
             **FACILITY_SPA_PAGE.get(slug, {}),
         })
+
+
+# Business details for Google (docs/features/seo.md S3). Filled into SiteSettings only while the field is empty (setup_live and backfill_site_data).
+# google_maps_url stays empty: Moishe pastes the Business Profile link in System > Settings. Latitude and longitude: the middle of postcode N4 1PR.
+BUSINESS_DETAILS = {
+    "phone_number": "+44 20 4538 4999",
+    "instagram_url": "https://www.instagram.com/bml.spa99/",
+    "latitude": Decimal("51.57614"),
+    "longitude": Decimal("-0.08982"),
+}

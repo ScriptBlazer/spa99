@@ -1,5 +1,5 @@
 {# Meta tags shared by every page. Pass title, description (optional) and image (optional static path). #}
-{% load static %}<meta charset="utf-8">
+{% load static seo_tags %}<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#492E21">
 <meta name="color-scheme" content="light">
@@ -10,10 +10,15 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="{{ title }}">
 {% if description %}<meta property="og:description" content="{{ description }}">{% endif %}
-{% if request %}<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'common/img/og.png' %}">{% endif %}
+{% if request %}<meta property="og:url" content="{% canonical_url %}">
+<meta property="og:image" content="{% share_image_url %}">{% endif %}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-{% if request %}<link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">{% endif %}
+<meta name="twitter:title" content="{{ title }}">
+{% if description %}<meta name="twitter:description" content="{{ description }}">{% endif %}
+{% if request %}<meta name="twitter:image" content="{% share_image_url %}">
+<link rel="canonical" href="{% canonical_url %}">{% robots_meta %}{% endif %}
 <link rel="icon" href="{% static 'common/img/mark-gold.svg' %}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{% static 'common/img/app/apple-touch-icon.png' %}">
 {% include "common/_assets.html" %}

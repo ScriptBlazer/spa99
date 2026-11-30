@@ -1,10 +1,11 @@
-{% load static %}<!doctype html>
+{% load static seo_tags %}<!doctype html>
 <html lang="en-GB" data-smooth="off" data-webgl="{% if site_webgl is False %}off{% else %}on{% endif %}"{% block html_attrs %}{% endblock %}{% block sale_html %}{% if sale_bar or sale_preview_offer %} class="has-sale" data-sale="{{ sale_bar.id }}"{% endif %}{% endblock %}>
 <head>
 {% with title=meta.title|default:"Spa 99" description=meta.meta_description %}
 {% block head_title %}{% include "common/_head.html" with title=title|add:" | Spa 99" description=description %}{% endblock %}
 {% endwith %}
 {% block head_extra %}{% endblock %}
+{% if jsonld %}{% business_jsonld %}{% endif %}
 </head>
 <body class="{% block body_class %}{% endblock %}" data-header="{% block header_mode %}solid{% endblock %}">
 <a class="skip-link" href="#main">Skip to content</a>
