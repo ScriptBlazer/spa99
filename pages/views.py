@@ -12,7 +12,9 @@ from django.http import HttpResponseRedirect
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET, require_safe
 
+from common import seo
 from content import services as content
+from content.models import Page, Section
 from journey import services as journey_services
 from common import phone
 from journey.copy import GATE as JOURNEY_GATE
@@ -29,10 +31,12 @@ JOURNEY_SLUGS = {1: "your-time", 2: "what-draws-you", 3: "company", 4: "about-yo
 JOURNEY_RESULT_SLUG = "your-membership"
 GOLD_SLUGS = {1: "about-you", 2: "visits", 3: "you"}
 GOLD_SENT_SLUG = "sent"
+JSONLD_PAGES = {"home", "spa", "tour", "memberships", "gold", "book", "visit", "privacy", "terms"}  # the business details (DaySpa) go on content pages, not on steps
+GOOGLE_LISTING_TARGET = "/?utm_source=google&utm_medium=organic&utm_campaign=business_profile"  # the Business Profile's website link (docs/features/seo.md S7)
 
 
 def _page(request, template, key, **context):
-    return render(request, template, {"meta": content.page_meta(key), "page_key": key, **context})
+    return render(request, template, {"meta": content.page_meta(key), "page_key": key, "jsonld": key in JSONLD_PAGES, **context})
 
 
 def _time_question():
@@ -134,7 +138,7 @@ def tour(request, slug=services.TOUR_LOUNGE):
     meta = content.page_meta("tour")
     meta = {**meta, "title": f"{room['name']}, virtual tour"}
     return render(request, "pages/tour.html", {
-        "meta": meta, "page_key": "tour", "room": room, "rooms": rooms, "copy": copy,
+        "meta": meta, "page_key": "tour", "jsonld": True, "room": room, "rooms": rooms, "copy": copy,
         "tour_config": services.tour_config(rooms, slug, copy), "stacked_logo": services.stacked_logo_svg()})
 
 
@@ -236,18 +240,38 @@ def example_link(request):
 @login_not_required  # PUBLIC
 @require_GET
 def robots(request):
-    lines = ["User-agent: *", "Allow: /", "Disallow: /whatsapp/", "Disallow: /account/", "Disallow: /journey/", "Disallow: /gold-card/apply/",
-             f"Sitemap: {request.build_absolute_uri(reverse('sitemap'))}"]
+    lines = ["User-agent: *", "Allow: /", "Disallow: /whatsapp/", "Disallow: /g/", "Disallow: /g$", "Disallow: /account/", "Disallow: /journey/", "Disallow: /gold-card/apply/",
+             f"Sitemap: {seo.site_root()}{reverse('sitemap')}"]
     return HttpResponse("\n".join(lines) + "\n", content_type="text/plain")
 
 
-SITEMAP_NAMES = ["home", "spa", "tour", "memberships", "gold_card", "visit", "privacy", "terms"]
+@login_not_required  # PUBLIC: the Google Business Profile's website link, so its visits show in Analytics as a campaign
+@require_safe
+@never_cache
+def google_listing(request):
+    return HttpResponseRedirect(GOOGLE_LISTING_TARGET)
+
+
+SITEMAP_PAGES = {"home": "home", "spa": "spa", "tour": "tour", "memberships": "memberships", "gold_card": "gold", "visit": "visit", "privacy": "privacy", "terms": "terms"}  # url name -> Page key
+
+
+def _last_edits():
+    """Page key -> the latest edit of the page row or any of its sections (the sitemap's lastmod)."""
+    latest = {}
+    for key, at in [*Page.objects.values_list("key", "updated_at"), *Section.objects.values_list("page__key", "updated_at")]:
+        if at and (key not in latest or at > latest[key]):
+            latest[key] = at
+    return latest
 
 
 @login_not_required  # PUBLIC
 @require_GET
 def sitemap(request):
-    names = SITEMAP_NAMES if SiteSettings.load().memberships_public else [n for n in SITEMAP_NAMES if n != "memberships"]
-    urls = "".join(f"<url><loc>{request.build_absolute_uri(reverse(name))}</loc></url>" for name in names)
+    """Content pages only: never a step page (journey, sign in, account ...). Each tour room is its own page."""
+    names = [n for n in SITEMAP_PAGES if n != "memberships" or SiteSettings.load().memberships_public]
+    edits = _last_edits()
+    entries = [(reverse(name), edits.get(SITEMAP_PAGES[name])) for name in names]
+    entries += [(reverse("tour_room", args=[room["slug"]]), edits.get("tour")) for room in services.tour_rooms(content.page_content("tour")) if room["slug"] != services.TOUR_LOUNGE]
+    urls = "".join(f"<url><loc>{seo.site_root()}{path}</loc>{f'<lastmod>{at.date().isoformat()}</lastmod>' if at else ''}</url>" for path, at in entries)
     xml = f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>'
     return HttpResponse(xml, content_type="application/xml")

@@ -13,9 +13,11 @@ KIT_BODY = "Towels | towel-bench-portrait | 50% 45%\nRobe | robe | 100% 38%\nSli
 # Moishe 2026-10-26: the ice bucket is the featured fourth item (no picture is built yet: the swan tile shows); toiletries stay listed as supplied.
 STEP_2_PILLS = "Your own locker\nNo phones in the spa: they stay in your locker\nFree drinks\nFree ice lollies"
 
+HOME_TITLE = "Spa 99 | Private Men's Spa in North London"  # the whole <title> (the base template adds " | Spa 99" to every other page)
+
 # page key: (title, meta description, [(section key, heading, body, cta label, cta url)])
 PAGES = {
-    "home": ("Home", "Spa 99. A private spa for men in North London. Beyond Luxury. Opening {opening}.", [
+    "home": (HOME_TITLE, "Spa 99 is a private spa for men in North London, with wet and dry saunas, a cold plunge, a relaxing zone, a gym and a massage room. Beyond Luxury.", [
         ("hero", "Beyond Luxury.", "A private spa for men in North London. Opening {opening}.", "Tailor your membership", "/journey/"),
         ("hero_link", "", "", "See the spa", "/the-spa/"),
         ("hero_caption", "Reception.", "A large fish tank to wait beside, before the rest of the spa.", "", ""),
@@ -37,7 +39,7 @@ PAGES = {
         ("opening_label", "", "Launching", "", ""),
         ("opening", "{opening}", "BML House, 99c Vale Road, London N4.", "Register", "/register/"),
     ]),
-    "spa": ("The spa", "Sauna, cold plunge, relaxing zone, massage room and gym at BML House, 99c Vale Road.", [
+    "spa": ("Saunas, Cold Plunge and Gym in North London", "Inside Spa 99: wet and dry saunas, a cold plunge and showers, a relaxing zone, a gym and a massage room. A private spa for men in London N4.", [
         ("intro", "The spa.", "{rooms} spaces, one quiet visit.", "Tailor your membership", "/journey/"),  # 2026-10-29: the hero button, as on Home
         ("opener_1", "Open {hours}.", "Cleaning hours {cleaning}. Closed {closure}.", "", ""),
         ("opener_2", "For men only.", "18 and over.", "", ""),
@@ -67,7 +69,7 @@ PAGES = {
         ("images_note", "", "Images are for illustration only. Real photos from mid-December.", "", ""),  # 2026-10-26: shown once, before How a visit works
         ("tour_link", "", "", "Take the tour", ""),  # 2026-10-23: the link on each toured room (cta_url is built in code)
     ]),
-    "tour": ("Virtual tour", "Look around the lounge, the saunas, the relaxing zone and the gym at Spa 99, BML House, 99c Vale Road, London N4.", [
+    "tour": ("Virtual tour", "Take a virtual tour of Spa 99, a private spa for men in North London: the lounge, the saunas, the relaxing zone and the gym.", [
         ("intro", "Virtual tour", "Look around the rooms, then walk through.", "", ""),
         ("impression_note", "", "A 3D impression of Spa 99. The finished spa will look similar.", "", ""),  # 2026-10-26: under the room caption
         ("hint", "", "Drag to look around.", "", ""),
@@ -84,7 +86,7 @@ PAGES = {
     "site": ("Whole site", "Lines shared by every page.", [
         ("images_note", "", "Images are for illustration only. Real photos from mid-December.", "", ""),  # 2026-10-26: public footer
     ]),
-    "memberships": ("Memberships", "Spa 99 memberships and single visits, with prices ex VAT and inc VAT.", [
+    "memberships": ("Memberships and Prices", "Spa 99 memberships and single visits for men in North London. Compare the tiers, with prices shown ex VAT and inc VAT.", [
         ("intro", "Memberships.", "Choose when you come and how often.", "", ""),
         ("not_sure", "Not sure?", "", "Tailor your membership", "/journey/"),
         ("compare", "Compare memberships.", "Every membership, side by side.", "Compare memberships", "#compare"),
@@ -152,7 +154,7 @@ PAGES = {
         ("not_a_fit", "", "Off-peak only", "", ""),
         ("need_text", "", "Please write a few words.", "", ""),
     ]),
-    "book": ("Book", "Booking at Spa 99 opens soon.", [
+    "book": ("Book", "Book your visit to Spa 99, a private spa for men in North London. Booking opens soon.", [
         ("placeholder", "Booking opens soon.", "When the doors open, you'll choose your time here.", "Register", "/register/"),
         ("opening_month", "{opening}", "", "", ""),
         ("how", "How booking will work", "", "", ""),
@@ -167,7 +169,7 @@ PAGES = {
         ("opening_soon", "Opens {opening}", "", "", ""),
         ("id_note", "", "Share it with a member who wants to bring you as a guest.", "", ""),
     ]),
-    "visit": ("Visit us", "Spa 99, BML House, 99c Vale Road, London N4 1PR.", [
+    "visit": ("Visit Us, 99c Vale Road, London N4", "Find Spa 99 at BML House, 99c Vale Road, London N4 1PR. A private spa for men in Harringay, North London.", [
         ("address", "Visit us.", "BML House\n99c Vale Road\nLondon N4 1PR", "", ""),
         ("men_only", "", "Men only. 18 and over.", "", ""),
         ("getting_here", "", "", "", ""),

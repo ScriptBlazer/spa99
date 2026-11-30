@@ -13,7 +13,7 @@
 <div class="tour on-dark" id="tour" data-tour data-room="{{ room.slug }}" data-engine="{% static 'common/js/tour/engine.js' %}" data-icons="{% static 'common/img/icons.svg' %}">
   <div class="tour-stage" id="tour-stage">
     <figure class="tour-photo" id="tour-photo" style="--focus: {{ room.focus }}">
-      {% if room.photo %}<img class="photo" src="{{ room.photo }}" alt="{{ room.alt }}" fetchpriority="high" decoding="async">{% else %}{% photo room.slug alt=room.alt eager=True %}{% endif %}
+      {% if room.photo %}<img class="photo" src="{{ room.photo }}"{% if room.photo_width %} width="{{ room.photo_width }}" height="{{ room.photo_height }}"{% endif %} alt="{{ room.alt }}" fetchpriority="high" decoding="async">{% else %}{% photo room.slug alt=room.alt eager=True %}{% endif %}
     </figure>
     {# 3D layer mounts here: canvas, snapshot canvas and markers are added by the script. #}
     <div class="tour-veil" aria-hidden="true"></div>

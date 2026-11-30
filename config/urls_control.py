@@ -4,7 +4,8 @@ common.middleware.HostRoutingMiddleware. Admin level and up; everyone else gets 
 from django.contrib import admin
 from django.core.files.storage import default_storage
 from django.conf import settings
-from django.http import Http404
+from django.contrib.auth.decorators import login_not_required
+from django.http import Http404, HttpResponse
 from django.urls import include, path, re_path
 
 from common import levels
@@ -15,6 +16,7 @@ from common.views import health
 
 urlpatterns = [
     path("health/", health),  # public: monitoring
+    path("robots.txt", login_not_required(lambda request: HttpResponse("User-agent: *\nDisallow: /\n", content_type="text/plain"))),
     path("", include("users.urls")),  # staff sign-in
     path("", include("control.urls")),  # Rooms, Schedule, Screens, change password
     # Hidden Django admin: superuser fallback only. Path is set by ADMIN_PATH.

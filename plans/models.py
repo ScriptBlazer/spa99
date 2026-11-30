@@ -183,6 +183,18 @@ class SiteSettings(BaseModel):
     address_street = models.CharField(max_length=120, default="BML House, 99c Vale Road")
     address_town = models.CharField(max_length=80, default="London")
     address_postcode = models.CharField(max_length=12, default="N4 1PR")
+    # Business details for Google (docs/features/seo.md S3): read only by the DaySpa JSON-LD. Empty = left out, never an error.
+    phone_number = models.CharField(
+        max_length=30, blank=True, default="",
+        help_text="With the country code, e.g. +44 20 4538 4999. Given to Google as the spa's telephone number (not shown on the site).")
+    instagram_url = models.URLField("Instagram link", max_length=300, blank=True, default="", validators=[URLValidator(schemes=["https"])],
+                                    help_text="The spa's Instagram page. Given to Google only (no link on the site).")
+    google_maps_url = models.URLField("Google listing link", max_length=500, blank=True, default="", validators=[URLValidator(schemes=["https"])],
+                                      help_text="The Google Business Profile or Google Maps link for the spa. Given to Google only.")
+    latitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True, validators=[MinValueValidator(Decimal("-90")), MaxValueValidator(Decimal("90"))],
+                                   help_text="The spa's position for Google, e.g. 51.57614.")
+    longitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True, validators=[MinValueValidator(Decimal("-180")), MaxValueValidator(Decimal("180"))],
+                                    help_text="e.g. -0.08982.")
 
     show_leil_shishi = models.BooleanField(
         "show Leil Shishi", default=False,
