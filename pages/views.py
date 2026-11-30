@@ -240,7 +240,7 @@ def example_link(request):
 @login_not_required  # PUBLIC
 @require_GET
 def robots(request):
-    lines = ["User-agent: *", "Allow: /", "Disallow: /whatsapp/", "Disallow: /g/", "Disallow: /account/", "Disallow: /journey/", "Disallow: /gold-card/apply/",
+    lines = ["User-agent: *", "Allow: /", "Disallow: /whatsapp/", "Disallow: /g/", "Disallow: /g$", "Disallow: /account/", "Disallow: /journey/", "Disallow: /gold-card/apply/",
              f"Sitemap: {seo.site_root()}{reverse('sitemap')}"]
     return HttpResponse("\n".join(lines) + "\n", content_type="text/plain")
 

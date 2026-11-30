@@ -767,13 +767,14 @@ def tour_rooms(copy=None):
         if facility is not None and not facility.visible:
             continue
         row = copy[f"room_{slug.replace('-', '_')}"]
+        size = _tour_photo_size(slug, row.image)
         rooms.append({
             "slug": slug,
             "name": row.heading or (facility.name if facility else fallback_name),
             "line": row.body or (facility.short_line if facility else ""),
             "photo": _tour_photo(slug, row.image),
-            "photo_width": _tour_photo_size(slug, row.image)[0],
-            "photo_height": _tour_photo_size(slug, row.image)[1],
+            "photo_width": size[0],
+            "photo_height": size[1],
             "alt": row.image_alt or alt,
             "focus": focus,
             "spa_url": row.cta_url or spa_room_url(slug),

@@ -12,7 +12,7 @@ PUBLIC_URLCONF = "config.urls"
 # the account and the add-number page are steps, not content.
 NOINDEX_URL_NAMES = {
     "login", "register", "register_sent", "verify_email", "forgot_password", "reset_password", "password_change", "password_change_old",
-    "journey", "journey_page", "gold_apply", "gold_apply_step", "add_number",
+    "journey", "journey_page", "gold_apply", "gold_apply_step", "add_number", "unsubscribe", "invite_link", "invite_setup", "account_delete",
     "account", "account_book", "account_membership", "account_you", "account_emails", "account_interest",
 }
 

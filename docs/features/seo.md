@@ -35,7 +35,7 @@ Title row + " | Spa 99" (the base template adds the suffix; home is the exceptio
 - `DaySpa` on every public page (not only home), from settings: name, description, url, logo, image, telephone, email, address, geo (latitude and longitude), `hasMap` (Google listing link), `sameAs` (Instagram, Google listing).
 - Opening hours are left out of JSON-LD until the spa opens (Google uses the Business Profile's hours).
 - New System settings: phone number, Instagram link, Google listing link, latitude, longitude. Empty = left out, never an error.
-- Instagram (Moishe 2026-11-30): `https://www.instagram.com/bml.spa99/`, filled by the backfill and the seed. Used only in the business details (no new visible link, per "don't change the look").
+- Instagram (Moishe 2026-11-30): `https://www.instagram.com/bml.spa99/`, filled by `setup_live` and the backfill (not `seed_all`, so a fresh local install has none until set in System). Used only in the business details (no new visible link, per "don't change the look").
 
 ## S4. Which pages Google sees
 - Sitemap adds each tour room URL and `lastmod` (from the page's last edit).
@@ -43,7 +43,7 @@ Title row + " | Spa 99" (the base template adds the suffix; home is the exceptio
 - Control host gets the same `Disallow: /` robots.txt as Office and System.
 
 ## S5. Share and link previews
-- `og:url`, Twitter title, description and image. Per-page share image where a page has a hero image, else the default.
+- `og:url`, Twitter title, description and image. One share image (`og.png`) for every page; per-page share images deferred (2026-11-30).
 - `apple-touch-icon` (PNG) next to the SVG favicon.
 
 ## S6. Images
