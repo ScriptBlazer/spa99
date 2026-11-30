@@ -38,7 +38,7 @@ All copy and images come from `content` (editable in Control). Plan details come
 - Men only (OPS-01): stated calmly, not loudly.
 - Prices ex VAT with inc VAT shown (GEN-01).
 - No third-party trackers. Self-hosted fonts.
-- SEO basics: titles, descriptions, Open Graph image, sitemap, local business schema.
+- SEO basics: titles, descriptions, Open Graph image, sitemap, local business schema. Full plan and what was built: `seo.md`.
 
 ## Acceptance checks
 
